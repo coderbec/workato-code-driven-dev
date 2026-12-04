@@ -132,6 +132,15 @@ Shows a Workato MCP app (an interactive UI served by an Enterprise MCP server) i
 "Make a declarative agent for this MCP server"
 ```
 
+### 6. Workato AOF Implementation (`.claude/skills/workato-aof-implement/`)
+Slash command **`/workato-aof-implement`**. Implements Autonomous Operations Framework error handling for a nominated project: asks which hydrated project (or hydrates one); confirms the AOF framework project is installed, hydrated and healthy and tells you what to fix; reads the installed Error Notification recipe to discover which channels this install supports (`scripts/aof-channels.js`) and asks for dev/test and prod destinations for those only; walks through each error code (which available channels, or log only); builds in dev (codes, table-driven classifier, try/catch + pub/sub wiring, tests); writes the prod lookup rows only; and ends by saying it is ready for the prod push in the UI. Includes `references/` (one file per phase), `templates/` and `scripts/` (`aof-wire.js` edits hydrated recipe JSON, `aof-rows.js` writes lookup rows through the Developer API).
+
+**Commands**:
+```
+/workato-aof-implement
+"Add AOF error handling to this project"
+```
+
 ## Other Agent Briefing Folders
 
 This repo is configured for several agent clients. Keep them aligned when changing skills, MCP endpoints, or setup steps.

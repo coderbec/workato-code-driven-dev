@@ -354,6 +354,22 @@ This project includes specialized skills for Claude Desktop, OpenCode, and Curso
 
 ---
 
+### 6. **Workato AOF Implementation** (`/workato-aof-implement`)
+**What it does**: Implements the Autonomous Operations Framework (AOF) error handling for a project you nominate. Failures are classified, given an error code, and sent to whichever notification channels your AOF install supports (per code), instead of ending as silent or swallowed errors.
+
+**How it runs**:
+- Asks which hydrated project to use (or hydrates a new one), the error code prefix, then reads your installed Error Notification recipe to see which channels it really supports and asks for the dev/test and prod destinations for those only
+- Confirms the AOF framework project is installed, hydrated and healthy (recipes running, topic, lookup tables, connections, notification channels, throttle and collation settings) and tells you what to fix, in the UI where there is no API
+- Discovers failures from job history, proposes the error codes and walks you through each one (which available channels, or log only; severity; recovery)
+- Builds in dev: codes, a table-driven classifier, try/catch + pub/sub wiring (scripted on the hydrated recipe JSON, lint and dry-run before every push), collation rows, tests
+- Writes the prod lookup rows only, then tells you it is ready for the prod push in the UI, with the post-deploy checklist
+
+**Say**: `/workato-aof-implement` (needs the AOF framework installed in the workspace, the `wk` CLI and profile, the Workato MCP servers connected, and Node 18+).
+
+**Location**: `.agents/skills/workato-aof-implement/`. Start with `SKILL.md`; `references/` holds one file per phase, `scripts/aof-wire.js` edits recipes and `scripts/aof-rows.js` writes lookup rows.
+
+---
+
 ### How to Use These Skills
 
 **In Claude Desktop, OpenCode, or Cursor**:

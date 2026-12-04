@@ -1,0 +1,8 @@
+Error Code,Description,Severity,Needs Recovery?,Recovery Delay,Data Flow,Max Number of Recoveries,Notify
+aof_default,Unclassified error. A published error whose code is not registered below.,Medium,No,0,Unknown,0,ALERT
+{{PREFIX}}-AUTH-001,A connected system rejected the credentials or permissions (HTTP 401 or 403). A person must fix the connection or the account's access.,Critical,No,0,{{SYSTEM}},0,ALERT
+{{PREFIX}}-API-001,"A connected system timed out, rate limited the call or was briefly unavailable (timeout, 429, 502, 503, 504). Usually clears by itself.",Medium,No,0,{{SYSTEM}},0,ALERT
+{{PREFIX}}-API-002,A connected system rejected the request itself (HTTP 400 or 404). Retrying gives the same failure; a developer must fix the request or the data.,High,No,0,{{SYSTEM}},0,ALERT
+{{PREFIX}}-DATA-001,A Workato data table or lookup table step failed.,Medium,No,0,Workato data table,0,ALERT
+{{PREFIX}}-INPUT-001,"The input was missing or not valid (record not found, bad value). A user mistake rather than a platform fault; log only.",Low,No,0,Caller input,0,LOG_ONLY
+{{PREFIX}}-OPS-001,A scheduled housekeeping or diagnostic job failed. Nobody is waiting; low urgency.,Low,No,0,Housekeeping job,0,ALERT

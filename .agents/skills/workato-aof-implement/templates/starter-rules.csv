@@ -1,0 +1,10 @@
+Match field,Pattern,Code,Ignore,Note
+message,unauthorized,{{PREFIX}}-AUTH-001,false,401: connection or token problem
+message,unauthorised,{{PREFIX}}-AUTH-001,false,401 (UK spelling)
+message,forbidden,{{PREFIX}}-AUTH-001,false,403: permission missing for the connection's account
+message,access denied,{{PREFIX}}-AUTH-001,false,Permission failure
+message,timed out,{{PREFIX}}-API-001,false,Operation timed out (transient)
+message,no activity within,{{PREFIX}}-API-001,false,Workato's 180 second action timeout (transient)
+message,too many requests,{{PREFIX}}-API-001,false,429: transient
+message,service unavailable,{{PREFIX}}-API-001,false,503: transient
+message,gateway,{{PREFIX}}-API-001,false,502 or 504: transient

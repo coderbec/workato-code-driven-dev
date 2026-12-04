@@ -1,0 +1,76 @@
+{
+  "max_allowed_entries_count": null,
+  "name": "[{{PREFIX}}] LT | 001 Error classification rules",
+  "schema": [
+    {
+      "control_type": "text",
+      "label": "Match field",
+      "name": "col1",
+      "sticky": true,
+      "type": "string"
+    },
+    {
+      "control_type": "text",
+      "label": "Pattern",
+      "name": "col2",
+      "sticky": true,
+      "type": "string"
+    },
+    {
+      "control_type": "text",
+      "label": "Code",
+      "name": "col3",
+      "sticky": true,
+      "type": "string"
+    },
+    {
+      "control_type": "text",
+      "label": "Ignore",
+      "name": "col4",
+      "sticky": true,
+      "type": "string"
+    },
+    {
+      "control_type": "text",
+      "label": "Note",
+      "name": "col5",
+      "sticky": true,
+      "type": "string"
+    },
+    {
+      "control_type": "text",
+      "label": "col6",
+      "name": "col6",
+      "sticky": false,
+      "type": "string"
+    },
+    {
+      "control_type": "text",
+      "label": "col7",
+      "name": "col7",
+      "sticky": false,
+      "type": "string"
+    },
+    {
+      "control_type": "text",
+      "label": "col8",
+      "name": "col8",
+      "sticky": false,
+      "type": "string"
+    },
+    {
+      "control_type": "text",
+      "label": "col9",
+      "name": "col9",
+      "sticky": false,
+      "type": "string"
+    },
+    {
+      "control_type": "text",
+      "label": "col10",
+      "name": "col10",
+      "sticky": false,
+      "type": "string"
+    }
+  ]
+}

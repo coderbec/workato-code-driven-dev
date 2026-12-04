@@ -1,0 +1,530 @@
+{
+  "code": {
+    "as": "execute_6e24",
+    "block": [
+      {
+        "as": "get_entries_716d",
+        "dynamicPickListSelection": {
+          "lookup_table_id": "AOF | LT-001 | Global Error Code"
+        },
+        "extended_input_schema": [],
+        "extended_output_schema": [
+          {
+            "extends_schema": false,
+            "label": "Entries",
+            "name": "entries",
+            "of": "object",
+            "properties": [
+              {
+                "control_type": "number",
+                "extends_schema": false,
+                "label": "Entry ID",
+                "name": "id",
+                "parse_output": "integer_conversion",
+                "type": "integer"
+              },
+              {
+                "extends_schema": false,
+                "label": "Entry",
+                "name": "entry",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Error Code",
+                    "name": "col1",
+                    "sticky": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Description",
+                    "name": "col2",
+                    "sticky": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Severity",
+                    "name": "col3",
+                    "sticky": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Needs Recovery?",
+                    "name": "col4",
+                    "sticky": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Recovery Delay",
+                    "name": "col5",
+                    "sticky": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Data Flow",
+                    "name": "col6",
+                    "sticky": true,
+                    "type": "string"
+                  },
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "label": "Max Number of Recoveries",
+                    "name": "col7",
+                    "sticky": true,
+                    "type": "string"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "type": "array"
+          }
+        ],
+        "input": {
+          "lookup_table_id": {
+            "folder": "",
+            "name": "[{{PREFIX}}] LT | 001 Error classification rules",
+            "zip_name": "{{prefix}}_lt_001_error_classification_rules.lookup_table.json"
+          }
+        },
+        "keyword": "action",
+        "name": "get_entries",
+        "number": 1,
+        "provider": "lookup_table",
+        "skip": false,
+        "uuid": "716d30e0-3f41-492d-97cb-305a1069fa5b",
+        "visible_config_fields": [
+          "lookup_table_id"
+        ]
+      },
+      {
+        "as": "declare_variable_b55b",
+        "extended_input_schema": [
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "hint": "Default value for the variable",
+            "label": "Default value",
+            "name": "value",
+            "optional": true,
+            "sticky": true,
+            "strip_interpolation": true,
+            "type": "string"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "label": "matched",
+            "name": "value",
+            "type": "string"
+          }
+        ],
+        "input": {
+          "name": "matched",
+          "type": "string",
+          "value": "false"
+        },
+        "keyword": "action",
+        "name": "declare_variable",
+        "number": 2,
+        "provider": "workato_variable",
+        "skip": false,
+        "uuid": "b55bb6a9-f3a1-4e13-9212-47607b752459",
+        "visible_config_fields": [
+          "name",
+          "type",
+          "value"
+        ]
+      },
+      {
+        "as": "foreach_8858",
+        "block": [
+          {
+            "as": "if_cb91",
+            "block": [
+              {
+                "as": "update_variables_727f",
+                "dynamicPickListSelection": {
+                  "name": [
+                    {
+                      "label": "matched (step 3)",
+                      "value": "b55bb6a9-f3a1-4e13-9212-47607b752459:declare_variable_b55b"
+                    }
+                  ]
+                },
+                "extended_input_schema": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "hint": "Provide a value for the variable. When the value is not supplied, the variable is not updated.\u003cbr\u003eTo clear the value, set the value to \u003cb\u003enil\u003c/b\u003e in formula mode.",
+                    "label": "matched",
+                    "name": "value",
+                    "optional": true,
+                    "sticky": true,
+                    "strip_interpolation": true,
+                    "type": "string"
+                  }
+                ],
+                "extended_output_schema": [],
+                "input": {
+                  "name": "b55bb6a9-f3a1-4e13-9212-47607b752459:declare_variable_b55b",
+                  "value": "=_dp('{\"pill_type\": \"output\", \"provider\": \"foreach\", \"line\": \"foreach_8858\", \"path\": [\"entry\", \"col3\"]}').to_s + '|' + _dp('{\"pill_type\": \"output\", \"provider\": \"foreach\", \"line\": \"foreach_8858\", \"path\": [\"entry\", \"col4\"]}').to_s"
+                },
+                "keyword": "action",
+                "name": "update_variables",
+                "number": 5,
+                "provider": "workato_variable",
+                "skip": false,
+                "uuid": "727f9fc6-ffb7-43ee-a91b-d7b6fd173fa6",
+                "visible_config_fields": [
+                  "name",
+                  "value"
+                ]
+              }
+            ],
+            "comment": "Rule on the error message: first match wins",
+            "extended_input_schema": [],
+            "extended_output_schema": [],
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_variable\",\"line\":\"declare_variable_b55b\",\"path\":[\"value\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "false"
+                },
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"foreach_8858\",\"path\":[\"entry\",\"col1\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "message"
+                },
+                {
+                  "lhs": "=_dp('{\"pill_type\": \"output\", \"provider\": \"workato_recipe_function\", \"line\": \"execute_6e24\", \"path\": [\"parameters\", \"message\"]}').to_s.downcase",
+                  "operand": "contains",
+                  "rhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"foreach_8858\",\"path\":[\"entry\",\"col2\"]}')}"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 4,
+            "skip": false,
+            "uuid": "cb914611-8ce3-4019-8af4-247a4998a677"
+          },
+          {
+            "as": "if_4ddd",
+            "block": [
+              {
+                "as": "update_variables_442c",
+                "dynamicPickListSelection": {
+                  "name": [
+                    {
+                      "label": "matched (step 3)",
+                      "value": "b55bb6a9-f3a1-4e13-9212-47607b752459:declare_variable_b55b"
+                    }
+                  ]
+                },
+                "extended_input_schema": [
+                  {
+                    "control_type": "text",
+                    "extends_schema": false,
+                    "hint": "Provide a value for the variable. When the value is not supplied, the variable is not updated.\u003cbr\u003eTo clear the value, set the value to \u003cb\u003enil\u003c/b\u003e in formula mode.",
+                    "label": "matched",
+                    "name": "value",
+                    "optional": true,
+                    "sticky": true,
+                    "strip_interpolation": true,
+                    "type": "string"
+                  }
+                ],
+                "extended_output_schema": [],
+                "input": {
+                  "name": "b55bb6a9-f3a1-4e13-9212-47607b752459:declare_variable_b55b",
+                  "value": "=_dp('{\"pill_type\": \"output\", \"provider\": \"foreach\", \"line\": \"foreach_8858\", \"path\": [\"entry\", \"col3\"]}').to_s + '|' + _dp('{\"pill_type\": \"output\", \"provider\": \"foreach\", \"line\": \"foreach_8858\", \"path\": [\"entry\", \"col4\"]}').to_s"
+                },
+                "keyword": "action",
+                "name": "update_variables",
+                "number": 7,
+                "provider": "workato_variable",
+                "skip": false,
+                "uuid": "442c5c25-0829-4f8e-8914-fa6623486f1f",
+                "visible_config_fields": [
+                  "name",
+                  "value"
+                ]
+              }
+            ],
+            "comment": "Rule on the failing step's adapter: first match wins",
+            "extended_input_schema": [],
+            "extended_output_schema": [],
+            "input": {
+              "conditions": [
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_variable\",\"line\":\"declare_variable_b55b\",\"path\":[\"value\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "false"
+                },
+                {
+                  "lhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"foreach_8858\",\"path\":[\"entry\",\"col1\"]}')}",
+                  "operand": "equals_to",
+                  "rhs": "adapter"
+                },
+                {
+                  "lhs": "=_dp('{\"pill_type\": \"output\", \"provider\": \"workato_recipe_function\", \"line\": \"execute_6e24\", \"path\": [\"parameters\", \"adapter\"]}').to_s.downcase",
+                  "operand": "contains",
+                  "rhs": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"foreach\",\"line\":\"foreach_8858\",\"path\":[\"entry\",\"col2\"]}')}"
+                }
+              ],
+              "operand": "and",
+              "type": "compound"
+            },
+            "keyword": "if",
+            "number": 6,
+            "skip": false,
+            "uuid": "4ddd1e7c-5850-4dce-ad1b-6303514f86b7"
+          }
+        ],
+        "extended_input_schema": [],
+        "extended_output_schema": [
+          {
+            "control_type": "number",
+            "extends_schema": false,
+            "label": "Entry ID",
+            "name": "id",
+            "parse_output": "integer_conversion",
+            "type": "integer"
+          },
+          {
+            "extends_schema": false,
+            "label": "Entry",
+            "name": "entry",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Error Code",
+                "name": "col1",
+                "sticky": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Description",
+                "name": "col2",
+                "sticky": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Severity",
+                "name": "col3",
+                "sticky": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Needs Recovery?",
+                "name": "col4",
+                "sticky": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Recovery Delay",
+                "name": "col5",
+                "sticky": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Data Flow",
+                "name": "col6",
+                "sticky": true,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Max Number of Recoveries",
+                "name": "col7",
+                "sticky": true,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"lookup_table\",\"line\":\"get_entries_716d\",\"path\":[\"entries\"]}')}"
+        },
+        "keyword": "foreach",
+        "number": 3,
+        "repeat_mode": "simple",
+        "skip": false,
+        "source": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"lookup_table\",\"line\":\"get_entries_716d\",\"path\":[\"entries\"]}')}",
+        "uuid": "8858207a-f5a4-4598-bd1a-86a746a17dc0"
+      },
+      {
+        "as": "return_result_df6d",
+        "extended_input_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Error code",
+                "name": "code",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Ignore (true or false)",
+                "name": "ignore",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_output_schema": [
+          {
+            "extends_schema": false,
+            "label": "Result",
+            "name": "result",
+            "properties": [
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Error code",
+                "name": "code",
+                "optional": false,
+                "type": "string"
+              },
+              {
+                "control_type": "text",
+                "extends_schema": false,
+                "label": "Ignore (true or false)",
+                "name": "ignore",
+                "optional": false,
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "input": {
+          "result": {
+            "code": "=_dp('{\"pill_type\": \"output\", \"provider\": \"workato_variable\", \"line\": \"declare_variable_b55b\", \"path\": [\"value\"]}') == 'false' ? _dp('{\"pill_type\": \"output\", \"provider\": \"workato_recipe_function\", \"line\": \"execute_6e24\", \"path\": [\"parameters\", \"default_code\"]}') : (_dp('{\"pill_type\": \"output\", \"provider\": \"workato_variable\", \"line\": \"declare_variable_b55b\", \"path\": [\"value\"]}').to_s.split('|').first.present? ? _dp('{\"pill_type\": \"output\", \"provider\": \"workato_variable\", \"line\": \"declare_variable_b55b\", \"path\": [\"value\"]}').to_s.split('|').first : _dp('{\"pill_type\": \"output\", \"provider\": \"workato_recipe_function\", \"line\": \"execute_6e24\", \"path\": [\"parameters\", \"default_code\"]}'))",
+            "ignore": "=_dp('{\"pill_type\": \"output\", \"provider\": \"workato_variable\", \"line\": \"declare_variable_b55b\", \"path\": [\"value\"]}') == 'false' ? 'false' : _dp('{\"pill_type\": \"output\", \"provider\": \"workato_variable\", \"line\": \"declare_variable_b55b\", \"path\": [\"value\"]}').to_s.split('|').last"
+          }
+        },
+        "keyword": "action",
+        "name": "return_result",
+        "number": 8,
+        "provider": "workato_recipe_function",
+        "skip": false,
+        "uuid": "df6dda77-735e-4121-8f5a-4809a3786482",
+        "visible_config_fields": [
+          "result",
+          "result.code",
+          "result.ignore"
+        ]
+      }
+    ],
+    "extended_input_schema": [],
+    "extended_output_schema": [
+      {
+        "extends_schema": false,
+        "label": "Parameters",
+        "name": "parameters",
+        "properties": [
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "label": "Error message",
+            "name": "message",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "label": "Adapter of the failing step",
+            "name": "adapter",
+            "optional": true,
+            "type": "string"
+          },
+          {
+            "control_type": "text",
+            "extends_schema": false,
+            "label": "Default error code",
+            "name": "default_code",
+            "optional": false,
+            "type": "string"
+          }
+        ],
+        "type": "object"
+      }
+    ],
+    "input": {
+      "parameters_schema_json": "[{\"name\": \"message\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Error message\"}, {\"name\": \"adapter\", \"type\": \"string\", \"optional\": true, \"control_type\": \"text\", \"label\": \"Adapter of the failing step\"}, {\"name\": \"default_code\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\", \"label\": \"Default error code\"}]",
+      "result_schema_json": "[{\"name\": \"code\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\", \"label\": \"Error code\"}, {\"name\": \"ignore\", \"type\": \"string\", \"optional\": false, \"control_type\": \"text\", \"label\": \"Ignore (true or false)\"}]"
+    },
+    "keyword": "trigger",
+    "name": "execute",
+    "number": 0,
+    "provider": "workato_recipe_function",
+    "skip": false,
+    "uuid": "6e24fd71-363a-4857-81df-0da340316c26",
+    "visible_config_fields": [
+      "parameters_schema_json",
+      "result_schema_json"
+    ]
+  },
+  "concurrency": 1,
+  "config": [
+    {
+      "account_id": null,
+      "keyword": "application",
+      "provider": "workato_recipe_function"
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "provider": "lookup_table"
+    },
+    {
+      "account_id": null,
+      "keyword": "application",
+      "provider": "workato_variable"
+    }
+  ],
+  "description": "Maps a caught error to an AOF error code using the rules in [{{PREFIX}}] LT | 001 Error classification rules. First matching rule wins; otherwise the caller's default code is returned. Also says whether the error is benign and should not be published.",
+  "name": "[{{PREFIX}}] LF | 002 Classify error",
+  "private": true,
+  "version": 1
+}
